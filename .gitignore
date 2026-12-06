@@ -13,3 +13,6 @@ coverage/
 *firebase-adminsdk*.json
 .backups/
 .migration-checkpoints/
+
+public/assets/aistudio/
+metadata.json
