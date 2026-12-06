@@ -1,0 +1,6 @@
+{
+  "name": "AI Career Assistant",
+  "description": "An interconnected career platform for building and analyzing ATS-friendly resumes, mapping role skill gaps, tracking learning roadmaps, chatting with an AI Career Guide, and exploring curated hiring companies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

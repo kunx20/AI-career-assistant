@@ -1,0 +1,1299 @@
+{
+  "consoleMessages": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "landing": {
+    "perf": {
+      "dclMs": 95,
+      "loadMs": 97,
+      "transferBytes": 300,
+      "title": "AI Career Assistant",
+      "imgs": [
+        {
+          "src": "/src/assets/images/hero_career_workspace_1795957629113.jpg",
+          "alt": "Clean architectural desk with an open laptop and a neatly formatted single-column resume ready for review",
+          "ok": true,
+          "nat": "1376x768",
+          "ren": "530x581"
+        }
+      ],
+      "fontsLoaded": [
+        "DM Sans",
+        "JetBrains Mono",
+        "Plus Jakarta Sans"
+      ],
+      "fontsCount": 7
+    }
+  },
+  "viewports": {
+    "landing": {
+      "375": {
+        "label": "landing-375",
+        "sw": 375,
+        "iw": 375,
+        "overflowX": false,
+        "scrollH": 5246,
+        "headerH": 69,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Build an ATS resume, close skill gaps, and track every "
+          },
+          {
+            "tag": "H2",
+            "text": "Four stages powered by one living career profile"
+          },
+          {
+            "tag": "H3",
+            "text": "Build or upload one structured resume"
+          },
+          {
+            "tag": "H3",
+            "text": "Immediate ATS scoring and rewrite guidance"
+          },
+          {
+            "tag": "H3",
+            "text": "Role skill gaps and tracked roadmaps"
+          },
+          {
+            "tag": "H3",
+            "text": "Context-aware Career Guide and real companies"
+          },
+          {
+            "tag": "H3",
+            "text": "Resume Builder, Upload Parser & ATS Diagnostics"
+          },
+          {
+            "tag": "H3",
+            "text": "Skill Gap & Phase Roadmap"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 0,
+        "targetsUnder44": 7,
+        "nonKeyboardDivs": [],
+        "themeToggles": 2,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 36px w700"
+      },
+      "390": {
+        "label": "landing-390",
+        "sw": 390,
+        "iw": 390,
+        "overflowX": false,
+        "scrollH": 5067,
+        "headerH": 69,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Build an ATS resume, close skill gaps, and track every "
+          },
+          {
+            "tag": "H2",
+            "text": "Four stages powered by one living career profile"
+          },
+          {
+            "tag": "H3",
+            "text": "Build or upload one structured resume"
+          },
+          {
+            "tag": "H3",
+            "text": "Immediate ATS scoring and rewrite guidance"
+          },
+          {
+            "tag": "H3",
+            "text": "Role skill gaps and tracked roadmaps"
+          },
+          {
+            "tag": "H3",
+            "text": "Context-aware Career Guide and real companies"
+          },
+          {
+            "tag": "H3",
+            "text": "Resume Builder, Upload Parser & ATS Diagnostics"
+          },
+          {
+            "tag": "H3",
+            "text": "Skill Gap & Phase Roadmap"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 0,
+        "targetsUnder44": 7,
+        "nonKeyboardDivs": [],
+        "themeToggles": 2,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 36px w700"
+      },
+      "768": {
+        "label": "landing-768",
+        "sw": 771,
+        "iw": 768,
+        "overflowX": true,
+        "scrollH": 3721,
+        "headerH": 69,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Build an ATS resume, close skill gaps, and track every "
+          },
+          {
+            "tag": "H2",
+            "text": "Four stages powered by one living career profile"
+          },
+          {
+            "tag": "H3",
+            "text": "Build or upload one structured resume"
+          },
+          {
+            "tag": "H3",
+            "text": "Immediate ATS scoring and rewrite guidance"
+          },
+          {
+            "tag": "H3",
+            "text": "Role skill gaps and tracked roadmaps"
+          },
+          {
+            "tag": "H3",
+            "text": "Context-aware Career Guide and real companies"
+          },
+          {
+            "tag": "H3",
+            "text": "Resume Builder, Upload Parser & ATS Diagnostics"
+          },
+          {
+            "tag": "H3",
+            "text": "Skill Gap & Phase Roadmap"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 5,
+        "targetsUnder44": 11,
+        "nonKeyboardDivs": [],
+        "themeToggles": 2,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 36px w700"
+      },
+      "1366": {
+        "label": "landing-1366",
+        "sw": 1366,
+        "iw": 1366,
+        "overflowX": false,
+        "scrollH": 2887,
+        "headerH": 69,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Build an ATS resume, close skill gaps, and track every "
+          },
+          {
+            "tag": "H2",
+            "text": "Four stages powered by one living career profile"
+          },
+          {
+            "tag": "H3",
+            "text": "Build or upload one structured resume"
+          },
+          {
+            "tag": "H3",
+            "text": "Immediate ATS scoring and rewrite guidance"
+          },
+          {
+            "tag": "H3",
+            "text": "Role skill gaps and tracked roadmaps"
+          },
+          {
+            "tag": "H3",
+            "text": "Context-aware Career Guide and real companies"
+          },
+          {
+            "tag": "H3",
+            "text": "Resume Builder, Upload Parser & ATS Diagnostics"
+          },
+          {
+            "tag": "H3",
+            "text": "Skill Gap & Phase Roadmap"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 5,
+        "targetsUnder44": 11,
+        "nonKeyboardDivs": [],
+        "themeToggles": 2,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 54.64px w700"
+      },
+      "1440": {
+        "label": "landing-1440",
+        "sw": 1440,
+        "iw": 1440,
+        "overflowX": false,
+        "scrollH": 2892,
+        "headerH": 69,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Build an ATS resume, close skill gaps, and track every "
+          },
+          {
+            "tag": "H2",
+            "text": "Four stages powered by one living career profile"
+          },
+          {
+            "tag": "H3",
+            "text": "Build or upload one structured resume"
+          },
+          {
+            "tag": "H3",
+            "text": "Immediate ATS scoring and rewrite guidance"
+          },
+          {
+            "tag": "H3",
+            "text": "Role skill gaps and tracked roadmaps"
+          },
+          {
+            "tag": "H3",
+            "text": "Context-aware Career Guide and real companies"
+          },
+          {
+            "tag": "H3",
+            "text": "Resume Builder, Upload Parser & ATS Diagnostics"
+          },
+          {
+            "tag": "H3",
+            "text": "Skill Gap & Phase Roadmap"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 5,
+        "targetsUnder44": 11,
+        "nonKeyboardDivs": [],
+        "themeToggles": 2,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 56px w700"
+      },
+      "1920": {
+        "label": "landing-1920",
+        "sw": 1920,
+        "iw": 1920,
+        "overflowX": false,
+        "scrollH": 2892,
+        "headerH": 69,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Build an ATS resume, close skill gaps, and track every "
+          },
+          {
+            "tag": "H2",
+            "text": "Four stages powered by one living career profile"
+          },
+          {
+            "tag": "H3",
+            "text": "Build or upload one structured resume"
+          },
+          {
+            "tag": "H3",
+            "text": "Immediate ATS scoring and rewrite guidance"
+          },
+          {
+            "tag": "H3",
+            "text": "Role skill gaps and tracked roadmaps"
+          },
+          {
+            "tag": "H3",
+            "text": "Context-aware Career Guide and real companies"
+          },
+          {
+            "tag": "H3",
+            "text": "Resume Builder, Upload Parser & ATS Diagnostics"
+          },
+          {
+            "tag": "H3",
+            "text": "Skill Gap & Phase Roadmap"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 5,
+        "targetsUnder44": 11,
+        "nonKeyboardDivs": [],
+        "themeToggles": 2,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 56px w700"
+      }
+    },
+    "dashboard": {
+      "375": {
+        "label": "dashboard-375",
+        "sw": 375,
+        "iw": 375,
+        "overflowX": false,
+        "scrollH": 3466,
+        "headerH": 56,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Welcome back, Asha"
+          },
+          {
+            "tag": "H2",
+            "text": "Accelerate Your Career Roadmap"
+          },
+          {
+            "tag": "H2",
+            "text": "ATS Score Progression Trend"
+          },
+          {
+            "tag": "H2",
+            "text": "Up Next Milestones"
+          },
+          {
+            "tag": "H2",
+            "text": "Interconnected Career Pipeline"
+          },
+          {
+            "tag": "H2",
+            "text": "Top Priority Skill Gaps"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 6,
+        "targetsUnder44": 22,
+        "nonKeyboardDivs": [
+          "Career Readiness68%68%Composite skill & ATS s",
+          "Saved Resumes1Latest: Asha Rao — Full-Stack S",
+          "Latest ATS Score92/1006 missing keywords",
+          "Matched Companies5Verified hiring partners"
+        ],
+        "themeToggles": 1,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+      },
+      "390": {
+        "label": "dashboard-390",
+        "sw": 390,
+        "iw": 390,
+        "overflowX": false,
+        "scrollH": 3346,
+        "headerH": 56,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Welcome back, Asha"
+          },
+          {
+            "tag": "H2",
+            "text": "Accelerate Your Career Roadmap"
+          },
+          {
+            "tag": "H2",
+            "text": "ATS Score Progression Trend"
+          },
+          {
+            "tag": "H2",
+            "text": "Up Next Milestones"
+          },
+          {
+            "tag": "H2",
+            "text": "Interconnected Career Pipeline"
+          },
+          {
+            "tag": "H2",
+            "text": "Top Priority Skill Gaps"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 6,
+        "targetsUnder44": 22,
+        "nonKeyboardDivs": [
+          "Career Readiness68%68%Composite skill & ATS s",
+          "Saved Resumes1Latest: Asha Rao — Full-Stack S",
+          "Latest ATS Score92/1006 missing keywords",
+          "Matched Companies5Verified hiring partners"
+        ],
+        "themeToggles": 1,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+      },
+      "768": {
+        "label": "dashboard-768",
+        "sw": 768,
+        "iw": 768,
+        "overflowX": false,
+        "scrollH": 2378,
+        "headerH": 56,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Welcome back, Asha"
+          },
+          {
+            "tag": "H2",
+            "text": "Accelerate Your Career Roadmap"
+          },
+          {
+            "tag": "H2",
+            "text": "ATS Score Progression Trend"
+          },
+          {
+            "tag": "H2",
+            "text": "Up Next Milestones"
+          },
+          {
+            "tag": "H2",
+            "text": "Interconnected Career Pipeline"
+          },
+          {
+            "tag": "H2",
+            "text": "Top Priority Skill Gaps"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 6,
+        "targetsUnder44": 22,
+        "nonKeyboardDivs": [
+          "Career Readiness68%68%Composite skill & ATS s",
+          "Saved Resumes1Latest: Asha Rao — Full-Stack S",
+          "Latest ATS Score92/1006 missing keywords",
+          "Matched Companies5Verified hiring partners"
+        ],
+        "themeToggles": 1,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 30px w700"
+      },
+      "1366": {
+        "label": "dashboard-1366",
+        "sw": 1366,
+        "iw": 1366,
+        "overflowX": false,
+        "scrollH": 1681,
+        "headerH": 64,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Welcome back, Asha"
+          },
+          {
+            "tag": "H2",
+            "text": "Accelerate Your Career Roadmap"
+          },
+          {
+            "tag": "H2",
+            "text": "ATS Score Progression Trend"
+          },
+          {
+            "tag": "H2",
+            "text": "Up Next Milestones"
+          },
+          {
+            "tag": "H2",
+            "text": "Interconnected Career Pipeline"
+          },
+          {
+            "tag": "H2",
+            "text": "Top Priority Skill Gaps"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 6,
+        "targetsUnder44": 35,
+        "nonKeyboardDivs": [
+          "Career Readiness68%68%Composite skill & ATS s",
+          "Saved Resumes1Latest: Asha Rao — Full-Stack S",
+          "Latest ATS Score92/1006 missing keywords",
+          "Matched Companies5Verified hiring partners"
+        ],
+        "themeToggles": 2,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 30px w700"
+      },
+      "1440": {
+        "label": "dashboard-1440",
+        "sw": 1440,
+        "iw": 1440,
+        "overflowX": false,
+        "scrollH": 1681,
+        "headerH": 64,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Welcome back, Asha"
+          },
+          {
+            "tag": "H2",
+            "text": "Accelerate Your Career Roadmap"
+          },
+          {
+            "tag": "H2",
+            "text": "ATS Score Progression Trend"
+          },
+          {
+            "tag": "H2",
+            "text": "Up Next Milestones"
+          },
+          {
+            "tag": "H2",
+            "text": "Interconnected Career Pipeline"
+          },
+          {
+            "tag": "H2",
+            "text": "Top Priority Skill Gaps"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 6,
+        "targetsUnder44": 35,
+        "nonKeyboardDivs": [
+          "Career Readiness68%68%Composite skill & ATS s",
+          "Saved Resumes1Latest: Asha Rao — Full-Stack S",
+          "Latest ATS Score92/1006 missing keywords",
+          "Matched Companies5Verified hiring partners"
+        ],
+        "themeToggles": 2,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 30px w700"
+      },
+      "1920": {
+        "label": "dashboard-1920",
+        "sw": 1920,
+        "iw": 1920,
+        "overflowX": false,
+        "scrollH": 1681,
+        "headerH": 64,
+        "h1Count": 1,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Welcome back, Asha"
+          },
+          {
+            "tag": "H2",
+            "text": "Accelerate Your Career Roadmap"
+          },
+          {
+            "tag": "H2",
+            "text": "ATS Score Progression Trend"
+          },
+          {
+            "tag": "H2",
+            "text": "Up Next Milestones"
+          },
+          {
+            "tag": "H2",
+            "text": "Interconnected Career Pipeline"
+          },
+          {
+            "tag": "H2",
+            "text": "Top Priority Skill Gaps"
+          }
+        ],
+        "labelsTotal": 0,
+        "unassocLabelsCount": 0,
+        "unassocLabels": [],
+        "unnamedBtnsCount": 0,
+        "unnamedBtns": [],
+        "targetsUnder24": 6,
+        "targetsUnder44": 35,
+        "nonKeyboardDivs": [
+          "Career Readiness68%68%Composite skill & ATS s",
+          "Saved Resumes1Latest: Asha Rao — Full-Stack S",
+          "Latest ATS Score92/1006 missing keywords",
+          "Matched Companies5Verified hiring partners"
+        ],
+        "themeToggles": 2,
+        "isDark": false,
+        "bodyBg": "rgb(250, 250, 249)",
+        "bodyColor": "oklch(0.208 0.042 265.755)",
+        "h1Style": "\"Plus Jakarta Sans\" 30px w700"
+      }
+    },
+    "profile390": {
+      "label": "profile-390",
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false,
+      "scrollH": 1401,
+      "headerH": 56,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Career Profile"
+        },
+        {
+          "tag": "H2",
+          "text": "Privacy & Personal Data"
+        }
+      ],
+      "labelsTotal": 9,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 0,
+      "targetsUnder44": 13,
+      "nonKeyboardDivs": [],
+      "themeToggles": 1,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "companyDirectory390": {
+      "label": "company-directory-390",
+      "sw": 390,
+      "iw": 390,
+      "overflowX": false,
+      "scrollH": 1977,
+      "headerH": 56,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Company Directory"
+        },
+        {
+          "tag": "H2",
+          "text": "Verified Companies & Target List"
+        }
+      ],
+      "labelsTotal": 3,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 24,
+      "targetsUnder44": 32,
+      "nonKeyboardDivs": [],
+      "themeToggles": 1,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    }
+  },
+  "pages": {
+    "dashboardDark1440": {
+      "label": "dashboard-dark-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 1683,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Welcome back, Asha"
+        },
+        {
+          "tag": "H2",
+          "text": "Accelerate Your Career Roadmap"
+        },
+        {
+          "tag": "H2",
+          "text": "ATS Score Progression Trend"
+        },
+        {
+          "tag": "H2",
+          "text": "Up Next Milestones"
+        },
+        {
+          "tag": "H2",
+          "text": "Interconnected Career Pipeline"
+        },
+        {
+          "tag": "H2",
+          "text": "Top Priority Skill Gaps"
+        }
+      ],
+      "labelsTotal": 0,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 6,
+      "targetsUnder44": 35,
+      "nonKeyboardDivs": [
+        "Career Readiness68%68%Composite skill & ATS s",
+        "Saved Resumes1Latest: Asha Rao — Full-Stack S",
+        "Latest ATS Score92/1006 missing keywords",
+        "Matched Companies5Verified hiring partners"
+      ],
+      "themeToggles": 2,
+      "isDark": true,
+      "bodyBg": "oklch(0.129 0.042 264.695)",
+      "bodyColor": "oklch(0.968 0.007 247.896)",
+      "h1Style": "\"Plus Jakarta Sans\" 30px w700"
+    },
+    "profileLight1440": {
+      "label": "profile-light-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 1077,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Career Profile"
+        },
+        {
+          "tag": "H2",
+          "text": "Privacy & Personal Data"
+        }
+      ],
+      "labelsTotal": 9,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 0,
+      "targetsUnder44": 26,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "resumeBuilderLight1440": {
+      "label": "resume-builder-light-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 2984,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Resume Builder"
+        },
+        {
+          "tag": "H2",
+          "text": "Choose Resume Layout"
+        },
+        {
+          "tag": "H2",
+          "text": "01. Personal Details"
+        },
+        {
+          "tag": "H2",
+          "text": "02. Summary & 03. Skills"
+        },
+        {
+          "tag": "H2",
+          "text": "04. Experience"
+        },
+        {
+          "tag": "H2",
+          "text": "05. Projects"
+        },
+        {
+          "tag": "H2",
+          "text": "06. Education"
+        },
+        {
+          "tag": "H3",
+          "text": "Asha Rao"
+        }
+      ],
+      "labelsTotal": 12,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 8,
+      "targetsUnder44": 52,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "resumeBuilderDark1440": {
+      "label": "resume-builder-dark-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 2984,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Resume Builder"
+        },
+        {
+          "tag": "H2",
+          "text": "Choose Resume Layout"
+        },
+        {
+          "tag": "H2",
+          "text": "01. Personal Details"
+        },
+        {
+          "tag": "H2",
+          "text": "02. Summary & 03. Skills"
+        },
+        {
+          "tag": "H2",
+          "text": "04. Experience"
+        },
+        {
+          "tag": "H2",
+          "text": "05. Projects"
+        },
+        {
+          "tag": "H2",
+          "text": "06. Education"
+        },
+        {
+          "tag": "H3",
+          "text": "Asha Rao"
+        }
+      ],
+      "labelsTotal": 12,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 8,
+      "targetsUnder44": 52,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": true,
+      "bodyBg": "oklch(0.129 0.042 264.695)",
+      "bodyColor": "oklch(0.968 0.007 247.896)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "resumeUploadLight1440": {
+      "label": "resume-upload-light-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 900,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Resume Upload & Library"
+        },
+        {
+          "tag": "H2",
+          "text": "Upload PDF or DOCX Resume"
+        },
+        {
+          "tag": "H2",
+          "text": "Your Saved Resumes"
+        }
+      ],
+      "labelsTotal": 0,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 1,
+      "targetsUnder44": 23,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "resumeAnalysisLight1440": {
+      "label": "resume-analysis-light-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 2031,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Resume Analysis & ATS Report"
+        },
+        {
+          "tag": "H2",
+          "text": "Deterministic Section Breakdown"
+        },
+        {
+          "tag": "H2",
+          "text": "Before & After Rewrite Examples"
+        },
+        {
+          "tag": "H2",
+          "text": "Weak Sections to Fix"
+        },
+        {
+          "tag": "H2",
+          "text": "Missing Keywords"
+        },
+        {
+          "tag": "H3",
+          "text": "Missing Role Skills"
+        },
+        {
+          "tag": "H3",
+          "text": "Structure Notes"
+        },
+        {
+          "tag": "H2",
+          "text": "Priority Improvement Checklist"
+        }
+      ],
+      "labelsTotal": 2,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 3,
+      "targetsUnder44": 47,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "skillGapLight1440": {
+      "label": "skill-gap-light-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 954,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Target Role & Skill Gap Analysis"
+        },
+        {
+          "tag": "H2",
+          "text": "Gap Report for Full-Stack Software Engineer"
+        },
+        {
+          "tag": "H3",
+          "text": "Existing Skills"
+        },
+        {
+          "tag": "H3",
+          "text": "Missing Core Skills"
+        },
+        {
+          "tag": "H3",
+          "text": "Recommended Skills"
+        }
+      ],
+      "labelsTotal": 1,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 0,
+      "targetsUnder44": 32,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "roadmapLight1440": {
+      "label": "roadmap-light-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 1887,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Interactive Career Roadmap"
+        },
+        {
+          "tag": "H2",
+          "text": "Explore Role Tracks"
+        },
+        {
+          "tag": "H2",
+          "text": "Full-Stack Software Engineer"
+        },
+        {
+          "tag": "H3",
+          "text": "Containerize a full-stack app with multi-stage Docker b"
+        },
+        {
+          "tag": "H3",
+          "text": "Phase 1: Backend Reliability & Testing"
+        },
+        {
+          "tag": "H3",
+          "text": "Phase 2: Distributed Systems & Cloud Deployment"
+        },
+        {
+          "tag": "H3",
+          "text": "Phase 3: System Design & Interview Readiness"
+        }
+      ],
+      "labelsTotal": 0,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 0,
+      "targetsUnder44": 51,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "careerGuideLight1440": {
+      "label": "career-guide-light-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 950,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "AI Career Guide"
+        }
+      ],
+      "labelsTotal": 0,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 0,
+      "targetsUnder44": 18,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "companiesLight1440": {
+      "label": "companies-light-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 1023,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Company Suggestions"
+        },
+        {
+          "tag": "H2",
+          "text": "Apollo Hospitals"
+        },
+        {
+          "tag": "H2",
+          "text": "Atlassian"
+        },
+        {
+          "tag": "H2",
+          "text": "BrowserStack"
+        },
+        {
+          "tag": "H2",
+          "text": "Cloudflare"
+        },
+        {
+          "tag": "H2",
+          "text": "CRED"
+        }
+      ],
+      "labelsTotal": 0,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 5,
+      "targetsUnder44": 24,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    },
+    "companyDirectoryLight1440": {
+      "label": "company-directory-light-1440",
+      "sw": 1440,
+      "iw": 1440,
+      "overflowX": false,
+      "scrollH": 1721,
+      "headerH": 64,
+      "h1Count": 1,
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Company Directory"
+        },
+        {
+          "tag": "H2",
+          "text": "Verified Companies & Target List"
+        }
+      ],
+      "labelsTotal": 3,
+      "unassocLabelsCount": 0,
+      "unassocLabels": [],
+      "unnamedBtnsCount": 0,
+      "unnamedBtns": [],
+      "targetsUnder24": 24,
+      "targetsUnder44": 45,
+      "nonKeyboardDivs": [],
+      "themeToggles": 2,
+      "isDark": false,
+      "bodyBg": "rgb(250, 250, 249)",
+      "bodyColor": "oklch(0.208 0.042 265.755)",
+      "h1Style": "\"Plus Jakarta Sans\" 24px w700"
+    }
+  },
+  "journeys": {
+    "profileEditPreview": {
+      "originalName": "Asha Rao",
+      "editedTo": "Jordan Patel QA",
+      "showedSavedFeedback": true,
+      "hasCancelOrResetButton": false
+    },
+    "exitPreview": {
+      "returnedToLanding": true,
+      "url": "http://localhost:3000/"
+    },
+    "themePersistenceAfterReload": {
+      "darkOnProfileBeforeReload": true,
+      "isDarkAfterReload": true,
+      "localStorageTheme": "dark",
+      "resetToLandingAfterReload": true,
+      "urlAfterReload": "http://localhost:3000/"
+    },
+    "browserBackTest": {
+      "urlBeforeBack": "http://localhost:3000/",
+      "headingBeforeBack": "Interactive Career Roadmap",
+      "urlAfterBack": "about:blank",
+      "headingAfterBack": null
+    }
+  },
+  "bugs": {
+    "mobileDrawerA11y": {
+      "hasRoleDialog": false,
+      "hasAriaModal": false
+    },
+    "mobileDrawerClosesOnEscape": false,
+    "dashboardAnalysisHistoryDesync": {
+      "analysisPageTrendText": [],
+      "dashboardTrendAfterRuns": {
+        "hasZeroAnalysesText": true,
+        "hasNeedAtLeast2Text": true
+      }
+    },
+    "addCompanyModalA11y": {
+      "hasRoleDialog": false,
+      "hasAriaModal": false,
+      "totalModalLabels": 5,
+      "unassocModalLabels": [
+        "Company Name",
+        "Industry",
+        "Location",
+        "Career Page URL",
+        "Target Roles (comma separated)"
+      ]
+    },
+    "addCompanyModalClosesOnEscape": false
+  }
+}

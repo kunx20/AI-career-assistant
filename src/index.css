@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F5F6F8;
+  --bg-focal: #000000;
+  --text-primary: #111111;
+  --text-muted: #5F6368;
+  --text-on-focal: #FFFFFF;
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --accent-soft: #E8F0FE;
+  --accent-ink: #1A73E8;
+  --cta-primary-bg: #111111;
+  --cta-primary-hover: #262626;
+  --cta-primary-text: #FFFFFF;
+  --cta-secondary-bg: #F5F6F8;
+  --cta-secondary-hover: #ECEEF2;
+  --cta-secondary-text: #111111;
+  --ring-focus: #1A73E8;
+}
+
+.dark {
+  --bg-canvas: #090A0D;
+  --bg-surface: #111318;
+  --bg-subtle: #1A1D24;
+  --bg-focal: #000000;
+  --text-primary: #F5F6F8;
+  --text-muted: #9AA0A6;
+  --text-on-focal: #FFFFFF;
+  --border-hairline: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --accent-soft: rgba(66, 133, 244, 0.16);
+  --accent-ink: #8AB4F8;
+  --cta-primary-bg: #FFFFFF;
+  --cta-primary-hover: #E5E7EB;
+  --cta-primary-text: #090A0D;
+  --cta-secondary-bg: #1A1D24;
+  --cta-secondary-hover: #242833;
+  --cta-secondary-text: #F5F6F8;
+  --ring-focus: #8AB4F8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Antigravity Accent 1: Iridescent typing caret & brand mark */
+.antigravity-iridescent {
+  background-image: linear-gradient(180deg, #4285F4 0%, #EA4335 34%, #FBBC05 68%, #34A853 100%);
+}
+
+@keyframes antigravity-caret-blink {
+  0%, 48% {
+    opacity: 1;
+  }
+  52%, 100% {
+    opacity: 0.18;
+  }
+}
+
+.antigravity-caret {
+  background-image: linear-gradient(180deg, #4285F4 0%, #EA4335 34%, #FBBC05 68%, #34A853 100%);
+  animation: antigravity-caret-blink 1.05s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: opacity;
+}
+
+/* Signature Antigravity Accent 2: Restrained pastel aura (light) & cobalt halo (dark focal) */
+.antigravity-aura-surface {
+  background-color: var(--bg-surface);
+  background-image:
+    radial-gradient(62% 80% at 12% 10%, rgba(186, 222, 255, 0.32) 0%, transparent 62%),
+    radial-gradient(54% 72% at 88% 18%, rgba(255, 214, 186, 0.28) 0%, transparent 60%),
+    radial-gradient(56% 70% at 62% 94%, rgba(186, 240, 214, 0.24) 0%, transparent 62%);
+}
+
+.dark .antigravity-aura-surface {
+  background-color: var(--bg-surface);
+  background-image:
+    radial-gradient(64% 78% at 16% 12%, rgba(66, 133, 244, 0.12) 0%, transparent 64%),
+    radial-gradient(52% 68% at 86% 86%, rgba(56, 86, 184, 0.10) 0%, transparent 62%);
+}
+
+.antigravity-focal-surface {
+  background-color: var(--bg-focal);
+  color: var(--text-on-focal);
+  background-image: radial-gradient(
+    75% 90% at 84% 18%,
+    rgba(66, 133, 244, 0.18) 0%,
+    rgba(49, 46, 129, 0.12) 42%,
+    transparent 74%
+  );
+}
+
+@keyframes antigravity-wave-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.antigravity-float {
+  animation: antigravity-wave-float 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Global reduced-motion accessibility guarantee (A11Y-004) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

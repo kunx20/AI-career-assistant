@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.playwright-cli/
+.aistudio/
+.DS_Store
+*.log
+.env*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+.backups/
+.migration-checkpoints/
