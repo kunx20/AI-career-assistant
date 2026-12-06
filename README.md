@@ -1,20 +1,43 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# AI Career Assistant
 
-# Run and deploy your AI Studio app
+An interconnected full-stack Career Operating System that unifies resume building, hybrid ATS scoring, skill-gap mapping, interactive career roadmaps, AI mock interviews, verified company matching, and downloadable career reports in a single workspace.
 
-This contains everything you need to run your app locally.
+## Key Features
 
-View your app in AI Studio: https://ai.studio/apps/75c9dd74-e7e0-449f-87d7-d80e66a736d0
+- **10 ATS-Safe Resume Layouts & PDF Export:** Live styled preview with instant single-column, linear-reading-order PDF generation.
+- **Smart Resume Upload & OCR Fallback:** Supports PDF and DOCX uploads with magic-byte + MIME verification, a 5 MiB in-memory limit, and multimodal OCR fallback for scanned/image-only PDFs.
+- **Hybrid ATS Analyzer & JD Matching:** Combines deterministic code rules (65%) with structured AI rubric evaluation (35%), optional Job Description keyword matching, and an ATS score history trend chart.
+- **Interactive Career Roadmap:** Phase-wise learning milestones, progress tracking, readiness scoring, and milestone carryover on regeneration—all percentages computed strictly in code.
+- **Context-Aware AI Career Guide:** Grounded in the user's unified career context, bounded to resume and target-domain topics, and protected against prompt-injection attempts.
+- **AI Mock Interview Simulator:** Role- and resume-tailored interview questions with structured answer evaluation and scorecards.
+- **Target Company Directory & Role Match:** Curated company directory plus user-scoped custom target companies with deterministic role-match percentages.
+- **Comprehensive Career Report PDF:** One-click downloadable PDF summarizing ATS breakdown, score trends, skill gaps, roadmap progress, mock interviews, and company matches.
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide Icons |
+| **Backend** | Node.js, Express 4, Multer, Zod, express-rate-limit |
+| **Database** | MongoDB (Atlas) with PostgreSQL / Drizzle ORM support (`DB_PROVIDER` flag) |
+| **Authentication** | Firebase Authentication (Google Sign-In) + Firebase Admin SDK |
+| **AI Gateway** | Google Gemini (Primary) + Groq `llama-3.3-70b-versatile` (Automatic Failover) |
+| **PDF & Docs** | `pdfkit`, `unpdf`, `mammoth` |
+| **Testing** | Node.js built-in test runner (`node:test` via `tsx`) — 102/102 passing tests |
 
+## Security & Reliability
 
-1. Install dependencies:
-   `npm install`
-2. Copy [.env.example](.env.example) to `.env`, then set `GEMINI_API_KEY` and other required values in `.env`. Keep real secrets out of `.env.example` and never commit `.env`.
-3. Run the app:
-   `npm run dev`
+- Strict server-side Firebase ID token verification and per-user data ownership scoping across all protected API routes.
+- Per-user rate limiting on AI and upload endpoints.
+- Untrusted-data delimiter wrapping and sanitization for Job Descriptions, resumes, and chat history.
+- Structured JSON logging with automatic redaction of tokens, passwords, cookies, and API keys.
+- Automatic AI provider failover (Gemini to Groq) with strict Zod output validation and bounded timeouts.
+
+## Local Setup
+
+### 1. Clone & Install
+
+```bash
+git clone [https://github.com/kunx20/AI-career-assistant.git](https://github.com/kunx20/AI-career-assistant.git)
+cd AI-career-assistant
+npm install
