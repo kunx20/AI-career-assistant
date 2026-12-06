@@ -41,3 +41,48 @@ An interconnected full-stack Career Operating System that unifies resume buildin
 git clone [https://github.com/kunx20/AI-career-assistant.git](https://github.com/kunx20/AI-career-assistant.git)
 cd AI-career-assistant
 npm install
+```
+
+### 2. Configure Environment Variables
+
+Copy `.env.example` to `.env.local` and fill in your credentials:
+
+```bash
+cp .env.example .env.local
+```
+
+Key variables:
+- `GEMINI_API_KEY` — Primary AI provider key
+- `GROQ_API_KEY` — Automatic failover AI provider key
+- `DB_PROVIDER` — `mongodb` (default primary) or `postgres`
+- `MONGODB_URI` & `MONGODB_DB_NAME` — MongoDB Atlas connection details
+- `DISABLE_HMR` — Set to `true` in hosted production environments
+- `GOOGLE_APPLICATION_CREDENTIALS` — Path to Firebase Admin service account JSON (for non-GCP hosts)
+
+### 3. Run Locally
+
+```bash
+# Start development server
+npm run dev
+
+# Run automated test suite
+npm test
+
+# Typecheck and build for production
+npx tsc --noEmit
+npm run build
+npm start
+```
+
+## Deployment (Frontend on Vercel + Backend on Render)
+
+### Backend (Render Web Service)
+1. Connect this GitHub repository as a **Web Service** on Render (`Node` runtime).
+2. Set **Build Command** to `npm install && npm run build` and **Start Command** to `npm start`.
+3. Add all required server environment variables from `.env.example` (`NODE_ENV=production`, `DISABLE_HMR=true`, `DB_PROVIDER`, `MONGODB_URI`, `MONGODB_DB_NAME`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `APP_URL`).
+4. Upload the Firebase Admin service account JSON under **Secret Files** (`firebase-admin.json`) and set `GOOGLE_APPLICATION_CREDENTIALS=/etc/secrets/firebase-admin.json`.
+
+### Frontend (Vercel)
+1. Import this GitHub repository into **Vercel** (`Vite` framework preset, Build Command `npm run build`, Output Directory `dist`).
+2. Configure `vercel.json` rewrites to proxy `/api/*` requests to your Render backend URL and route SPA paths to `/index.html`.
+3. Add your live **Vercel domain** (`your-app.vercel.app`) to **Firebase Console → Authentication → Settings → Authorized domains** and to your Google Cloud API key website restrictions.
