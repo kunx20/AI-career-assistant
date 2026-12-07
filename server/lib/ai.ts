@@ -84,8 +84,9 @@ export function getAiTelemetrySummary(): AiTelemetryMetrics {
 }
 
 const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
-const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_GROQ_MODEL = 'llama-3.1-8b-instant';
 const AI_TIMEOUT_MS = 45_000;
+const GEMINI_RETRY_DELAY_MS = 1_500;
 
 export class AiProviderError extends Error {
   statusCode?: number;
@@ -215,6 +216,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
+function getHttpStatus(error: unknown): number | undefined {
+  if (error instanceof AiProviderError) return error.statusCode;
+  if (!isRecord(error)) return undefined;
+
+  const response = isRecord(error.response) ? error.response : {};
+  const status = error.status || response.status || error.statusCode;
+  if (typeof status === 'number') return status;
+  return typeof status === 'string' && /^\d{3}$/.test(status) ? Number(status) : undefined;
+}
+
 function sanitizeErrorMessage(message: string): string {
   const configuredApiKeys = [process.env.GEMINI_API_KEY, process.env.GROQ_API_KEY].filter(
     (key): key is string => Boolean(key)
@@ -267,6 +278,7 @@ async function callGroqCompatible(params: {
 
   const body: Record<string, unknown> = {
     model: params.model,
+    max_tokens: 4096,
     messages: [
       { role: 'system', content: params.systemInstruction },
       { role: 'user', content: params.userPrompt },
@@ -371,7 +383,7 @@ async function invokeProviderTarget(
     throw new AiProviderError({
       message: err instanceof Error ? err.message : 'Gemini generation failed.',
       provider: 'gemini',
-      statusCode: (err as any)?.status || (err as any)?.statusCode,
+      statusCode: getHttpStatus(err),
     });
   }
 }
@@ -400,16 +412,59 @@ export async function executeWithFailover<T>(params: {
       modelName: params.primary.model,
     };
   } catch (primaryError) {
-    const eligibility = isFailoverEligibleError(primaryError);
-    if (!eligibility.eligible || !params.fallback || params.fallback.provider === params.primary.provider) {
+    let failureError = primaryError;
+    let eligibility = isFailoverEligibleError(primaryError);
+    let shouldFailover = eligibility.eligible;
+    const primaryStatus = getHttpStatus(primaryError);
+
+    if (
+      params.primary.provider === 'gemini' &&
+      (primaryStatus === 503 || primaryStatus === 429)
+    ) {
+      logger.warn('Gemini request failed; retrying once before fallback', {
+        statusCode: primaryStatus,
+      });
+      await new Promise<void>((resolve) => setTimeout(resolve, GEMINI_RETRY_DELAY_MS));
+
+      try {
+        const retryResult = await measurePerformance(
+          'ai.provider.gemini.retry_attempt',
+          () => params.run(params.primary)
+        );
+        const latency = Date.now() - startTime;
+        recordAiTelemetry({ success: true, failover: false, retry: true, latencyMs: latency });
+        logger.info('AI generation succeeded after Gemini retry', {
+          provider: params.primary.provider,
+          model: params.primary.model,
+          latencyMs: latency,
+        });
+        return {
+          result: retryResult,
+          provider: params.primary.provider,
+          modelName: params.primary.model,
+        };
+      } catch (retryError) {
+        failureError = retryError;
+        const retryEligibility = isFailoverEligibleError(retryError);
+        if (retryEligibility.eligible) eligibility = retryEligibility;
+        shouldFailover = true;
+      }
+    }
+
+    if (!shouldFailover || !params.fallback || params.fallback.provider === params.primary.provider) {
       const latency = Date.now() - startTime;
-      recordAiTelemetry({ success: false, failover: false, retry: false, latencyMs: latency });
+      recordAiTelemetry({
+        success: false,
+        failover: false,
+        retry: primaryStatus === 503 || primaryStatus === 429,
+        latencyMs: latency,
+      });
       logger.error('AI generation failed (non-retryable or no fallback)', {
         provider: params.primary.provider,
         reason: eligibility.reason,
-        error: primaryError instanceof Error ? primaryError.message : String(primaryError),
+        error: failureError instanceof Error ? failureError.message : String(failureError),
       });
-      throw primaryError;
+      throw failureError;
     }
 
     const fallback = params.fallback;
@@ -457,11 +512,13 @@ export async function executeWithFailover<T>(params: {
 
       logger.error('AI fallback generation also failed', {
         provider: params.fallback.provider,
-        ...(safeStatus !== undefined ? { status: safeStatus } : {}),
-        ...(safeCode !== undefined ? { code: safeCode } : {}),
-        ...(typeof errorMessage === 'string'
-          ? { safeMessage: sanitizeErrorMessage(errorMessage) }
-          : {}),
+        failureReason: {
+          ...(safeStatus !== undefined ? { status: safeStatus } : {}),
+          ...(safeCode !== undefined ? { code: safeCode } : {}),
+          ...(typeof errorMessage === 'string'
+            ? { message: sanitizeErrorMessage(errorMessage) }
+            : {}),
+        },
       });
       throw fallbackError;
     }

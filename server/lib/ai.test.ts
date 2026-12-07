@@ -98,7 +98,7 @@ test('career guide treats prior conversation as untrusted history', () => {
 });
 
 test('AI failover retries once with Groq on 429 and returns Groq modelName', async () => {
-  const calls: Array<{ provider: string; model: string }> = [];
+  const calls: Array<{ provider: string; model: string; at: number }> = [];
   const logs: string[] = [];
 
   const env: NodeJS.ProcessEnv = {
@@ -117,7 +117,7 @@ test('AI failover retries once with Groq on 429 and returns Groq modelName', asy
     env,
     logger: (msg) => logs.push(msg),
     runTarget: async (target) => {
-      calls.push({ provider: target.provider, model: target.model });
+      calls.push({ provider: target.provider, model: target.model, at: Date.now() });
       if (target.provider === 'gemini') {
         throw new AiProviderError({
           message: 'Rate limit exceeded',
@@ -129,11 +129,13 @@ test('AI failover retries once with Groq on 429 and returns Groq modelName', asy
     },
   });
 
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 3);
   assert.equal(calls[0].provider, 'gemini');
-  assert.equal(calls[1].provider, 'groq');
+  assert.equal(calls[1].provider, 'gemini');
+  assert.equal(calls[2].provider, 'groq');
+  assert.ok(calls[1].at - calls[0].at >= 1_400);
   assert.equal(result.provider, 'groq');
-  assert.equal(result.modelName, 'llama-3.3-70b-versatile');
+  assert.equal(result.modelName, 'llama-3.1-8b-instant');
   assert.deepEqual(result.data, { summary: 'Groq fallback succeeded', score: 85 });
 
   assert.equal(logs.length, 1);
@@ -152,7 +154,8 @@ test('AI failover handles 5xx and timeout errors with Groq fallback', async () =
     GROQ_API_KEY: 'groq-key',
   };
 
-  // 503 failover
+  // Gemini retries a 503 once before falling back to Groq.
+  const status503Calls: string[] = [];
   const res503 = await generateStructuredJsonWithMeta({
     systemInstruction: 'Return JSON',
     userPrompt: 'Prompt',
@@ -160,6 +163,7 @@ test('AI failover handles 5xx and timeout errors with Groq fallback', async () =
     env,
     logger: () => undefined,
     runTarget: async (target) => {
+      status503Calls.push(target.provider);
       if (target.provider === 'gemini') {
         throw new AiProviderError({
           message: 'Upstream 503',
@@ -171,6 +175,7 @@ test('AI failover handles 5xx and timeout errors with Groq fallback', async () =
     },
   });
   assert.equal(res503.provider, 'groq');
+  assert.deepEqual(status503Calls, ['gemini', 'gemini', 'groq']);
 
   // Timeout failover
   const resTimeout = await generateStructuredJsonWithMeta({
@@ -228,25 +233,63 @@ test('AI fallback failure logs safe status, code, and sanitized message', async 
   }
 
   const loggedError = JSON.parse(logEntry) as {
-    status?: number;
-    code?: string;
-    safeMessage?: string;
+    failureReason?: {
+      status?: number;
+      code?: string;
+      message?: string;
+    };
   };
-  assert.equal(loggedError.status, 401);
-  assert.equal(loggedError.code, 'invalid_api_key');
-  assert.ok(loggedError.safeMessage?.includes('Invalid API key'));
-  assert.ok(!loggedError.safeMessage?.includes('gsk_test-secret-key'));
-  assert.ok(!loggedError.safeMessage?.includes('Authorization:'));
-  assert.ok(!loggedError.safeMessage?.includes('request headers'));
+  assert.equal(loggedError.failureReason?.status, 401);
+  assert.equal(loggedError.failureReason?.code, 'invalid_api_key');
+  assert.ok(loggedError.failureReason?.message?.includes('Invalid API key'));
+  assert.ok(!loggedError.failureReason?.message?.includes('gsk_test-secret-key'));
+  assert.ok(!loggedError.failureReason?.message?.includes('Authorization:'));
+  assert.ok(!loggedError.failureReason?.message?.includes('request headers'));
 });
 
-test('AI failover skips gracefully when GROQ_API_KEY is missing', async () => {
+test('Groq structured JSON requests set JSON mode and a sufficient token limit', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalGroqKey = process.env.GROQ_API_KEY;
+  let requestUrl = '';
+  let requestBody: Record<string, unknown> | undefined;
+  process.env.GROQ_API_KEY = 'test-groq-key';
+  globalThis.fetch = async (input, init) => {
+    requestUrl = String(input);
+    requestBody = JSON.parse(String(init?.body)) as Record<string, unknown>;
+    return new Response(
+      JSON.stringify({
+        choices: [{ message: { content: JSON.stringify({ summary: 'Complete', score: 90 }) } }],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  };
+
+  try {
+    await generateStructuredJsonWithMeta({
+      systemInstruction: 'Return JSON',
+      userPrompt: 'Build a resume',
+      schema: sampleSchema,
+      env: { AI_PROVIDER: 'groq', GROQ_MODEL: 'test-groq-model' },
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalGroqKey === undefined) delete process.env.GROQ_API_KEY;
+    else process.env.GROQ_API_KEY = originalGroqKey;
+  }
+
+  assert.equal(requestUrl, 'https://api.groq.com/openai/v1/chat/completions');
+  assert.equal(requestBody?.model, 'test-groq-model');
+  assert.deepEqual(requestBody?.response_format, { type: 'json_object' });
+  assert.equal(requestBody?.max_tokens, 4096);
+});
+
+test('AI retry works without a configured Groq fallback', async () => {
   assert.equal(
     getFallbackProviderConfig({ AI_PROVIDER: 'gemini', GEMINI_API_KEY: 'k' }),
     null
   );
 
-  let callCount = 0;
+  let geminiCallCount = 0;
   await assert.rejects(
     async () => {
       await generateStructuredJsonWithMeta({
@@ -254,8 +297,9 @@ test('AI failover skips gracefully when GROQ_API_KEY is missing', async () => {
         userPrompt: 'Prompt',
         schema: sampleSchema,
         env: { AI_PROVIDER: 'gemini', GEMINI_API_KEY: 'k' },
-        runTarget: async () => {
-          callCount += 1;
+        runTarget: async (target) => {
+          assert.equal(target.provider, 'gemini');
+          geminiCallCount += 1;
           throw new AiProviderError({
             message: 'Primary rate limited',
             provider: 'gemini',
@@ -266,7 +310,7 @@ test('AI failover skips gracefully when GROQ_API_KEY is missing', async () => {
     },
     (err: unknown) => err instanceof AiProviderError && err.statusCode === 429
   );
-  assert.equal(callCount, 1);
+  assert.equal(geminiCallCount, 2);
 });
 
 test('non-retryable 400 error does not trigger failover', async () => {
