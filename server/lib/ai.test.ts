@@ -8,11 +8,71 @@ import {
   isFailoverEligibleError,
   generateStructuredJsonWithMeta,
 } from './ai.ts';
+import { normalizeWeakSections } from '../../src/lib/schemas.ts';
 import { buildCareerGuidePrompt } from '../prompts/workflows.ts';
 
 const sampleSchema = z.object({
   summary: z.string(),
   score: z.number(),
+});
+
+const weakSectionsSchema = z.object({
+  weakSections: z.array(
+    z.object({
+      section: z.string(),
+      issue: z.string(),
+      suggestion: z.string(),
+      priority: z.enum(['high', 'medium', 'low']),
+    })
+  ).default([]),
+});
+
+test('AI parser normalizes alternate weak-section fields and property names', async () => {
+  const parsed = await generateStructuredJsonWithMeta({
+    systemInstruction: 'Return resume analysis JSON',
+    userPrompt: 'Analyze resume',
+    schema: weakSectionsSchema,
+    env: { AI_PROVIDER: 'gemini', GEMINI_API_KEY: 'test-key' },
+    runTarget: async () =>
+      JSON.stringify({
+        weak_sections: [
+          {
+            sectionName: 'Experience',
+            problem: 'Impact is unclear.',
+            recommendedAction: 'Add measurable outcomes.',
+            priority: 'high',
+          },
+        ],
+      }),
+  });
+
+  assert.deepEqual(parsed.data.weakSections, [
+    {
+      section: 'Experience',
+      issue: 'Impact is unclear.',
+      suggestion: 'Add measurable outcomes.',
+      priority: 'high',
+    },
+  ]);
+  assert.deepEqual(
+    normalizeWeakSections({ sectionsToImprove: [{ name: 'Skills', weakness: 'Skills are broad.' }] }),
+    [
+      {
+        section: 'Skills',
+        issue: 'Skills are broad.',
+        suggestion: 'Add specific details that demonstrate your impact.',
+        priority: 'medium',
+      },
+    ]
+  );
+  assert.deepEqual(normalizeWeakSections({ improvements: ['Add measurable impact.'] }), [
+    {
+      section: 'General',
+      issue: 'An improvement was identified.',
+      suggestion: 'Add measurable impact.',
+      priority: 'medium',
+    },
+  ]);
 });
 
 test('career guide treats prior conversation as untrusted history', () => {

@@ -324,6 +324,7 @@ export function ResumeAnalysisView({
 
   const activeAnalysis = analysis && analysis.resumeId === activeResume.id ? analysis : null;
   const breakdown = activeAnalysis?.report.deterministicBreakdown;
+  const weakSections = activeAnalysis?.report.weakSections ?? [];
   const isJdMatched = Boolean(activeAnalysis?.report.hasJobDescription);
   const jdSummary = activeAnalysis?.report.jdTitleOrSummary;
 
@@ -890,76 +891,87 @@ export function ResumeAnalysisView({
                 <span className="text-xs text-[var(--text-muted)]">Edit inline</span>
               </div>
 
-              <ul className="mt-4 divide-y divide-[var(--border-hairline)]">
-                {activeAnalysis.report.weakSections.map((w, idx) => {
-                  const key = `weak:${idx}`;
-                  const isOpen = openQuickEditKey === key;
-                  const savedLabel = completedQuickEdits[key];
-                  return (
-                    <li key={idx} className="py-4 first:pt-0 last:pb-0">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-semibold text-[var(--text-primary)]">
-                            {w.section}
-                          </span>
-                          <Badge
-                            variant={
-                              w.priority === 'high'
-                                ? 'danger'
+              {weakSections.length === 0 ? (
+                <p className="mt-4 rounded-lg border border-dashed border-[var(--border-hairline)] px-4 py-6 text-center text-sm text-[var(--text-muted)]">
+                  No weak sections detected — your resume sections look solid!
+                </p>
+              ) : (
+                <ul className="mt-4 divide-y divide-[var(--border-hairline)]">
+                  {weakSections.map((w, idx) => {
+                    const key = `weak:${idx}`;
+                    const isOpen = openQuickEditKey === key;
+                    const savedLabel = completedQuickEdits[key];
+                    return (
+                      <li key={idx} className="py-4 first:pt-0 last:pb-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-sm font-semibold text-[var(--text-primary)]">
+                              {w.section}
+                            </span>
+                            <Badge
+                              variant={
+                                w.priority === 'high'
+                                  ? 'danger'
+                                  : w.priority === 'medium'
+                                    ? 'warning'
+                                    : 'neutral'
+                              }
+                              size="sm"
+                            >
+                              {w.priority === 'high'
+                                ? 'High priority'
                                 : w.priority === 'medium'
-                                  ? 'warning'
-                                  : 'neutral'
-                            }
-                            size="sm"
-                          >
-                            {w.priority === 'high'
-                              ? 'High priority'
-                              : w.priority === 'medium'
-                                ? 'Medium priority'
-                                : 'Low priority'}
-                          </Badge>
-                          {savedLabel && (
-                            <Badge variant="success" size="sm">
-                              Updated
+                                  ? 'Medium priority'
+                                  : 'Low priority'}
                             </Badge>
-                          )}
+                            {savedLabel && (
+                              <Badge variant="success" size="sm">
+                                Updated
+                              </Badge>
+                            )}
+                          </div>
+
+                          <Button
+                            variant={isOpen ? 'secondary' : 'outline'}
+                            size="sm"
+                            onClick={() => setOpenQuickEditKey(isOpen ? null : key)}
+                            aria-expanded={isOpen}
+                            aria-label={`Fix ${w.section} directly in resume`}
+                            leftIcon={<Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />}
+                          >
+                            {isOpen ? 'Close Editor' : 'Fix in Resume'}
+                          </Button>
                         </div>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                          {w.issue}
+                        </p>
+                        {w.suggestion && (
+                          <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                            <span className="font-medium">Suggestion:</span> {w.suggestion}
+                          </p>
+                        )}
 
-                        <Button
-                          variant={isOpen ? 'secondary' : 'outline'}
-                          size="sm"
-                          onClick={() => setOpenQuickEditKey(isOpen ? null : key)}
-                          aria-expanded={isOpen}
-                          aria-label={`Fix ${w.section} directly in resume`}
-                          leftIcon={<Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />}
-                        >
-                          {isOpen ? 'Close Editor' : 'Fix in Resume'}
-                        </Button>
-                      </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
-                        {w.issue}
-                      </p>
-
-                      {isOpen && (
-                        <InlineResumeQuickEditor
-                          resumeContent={activeResume.content}
-                          initialSection={inferSectionTarget(w.section, w.issue)}
-                          contextHint={`${w.section} ${w.issue}`}
-                          saving={savingPatchKey === key}
-                          onCancel={() => setOpenQuickEditKey(null)}
-                          onSave={async (nextContent, label) => {
-                            const ok = await commitResumePatch(key, nextContent, label);
-                            if (ok) {
-                              setCompletedQuickEdits((prev) => ({ ...prev, [key]: label }));
-                              setOpenQuickEditKey(null);
-                            }
-                          }}
-                        />
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+                        {isOpen && (
+                          <InlineResumeQuickEditor
+                            resumeContent={activeResume.content}
+                            initialSection={inferSectionTarget(w.section, w.issue)}
+                            contextHint={`${w.section} ${w.issue}`}
+                            saving={savingPatchKey === key}
+                            onCancel={() => setOpenQuickEditKey(null)}
+                            onSave={async (nextContent, label) => {
+                              const ok = await commitResumePatch(key, nextContent, label);
+                              if (ok) {
+                                setCompletedQuickEdits((prev) => ({ ...prev, [key]: label }));
+                                setOpenQuickEditKey(null);
+                              }
+                            }}
+                          />
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </Card>
 
             <Card variant="default" radius="lg" padding="md" className="space-y-5 lg:col-span-5">

@@ -56,6 +56,7 @@ import {
   companySuggestionsAiOutputSchema,
   roadmapItemStatusSchema,
   type ResumeContent,
+  normalizeWeakSections,
 } from '../../src/lib/schemas.ts';
 import {
   calculateRoadmapProgress,
@@ -971,7 +972,7 @@ apiRouter.post('/resumes/:id/analyze', requireAuth, aiRateLimiter, async (req: A
     const report = {
       structure: aiResult.structure,
       missingKeywords: aiResult.missingKeywords,
-      weakSections: aiResult.weakSections,
+      weakSections: normalizeWeakSections(aiResult.weakSections),
       suggestions: aiResult.suggestions,
       rewrittenExamples: aiResult.rewrittenExamples,
       missingSkills: aiResult.missingSkills,

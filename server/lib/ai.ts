@@ -1,5 +1,6 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import type { z } from 'zod';
+import { normalizeWeakSections } from '../../src/lib/schemas.ts';
 import { logger } from './logger.ts';
 import { measurePerformance } from './performance-diagnostics.ts';
 
@@ -513,6 +514,22 @@ function stripMarkdownJsonFences(raw: string): string {
   return match ? match[1].trim() : trimmed;
 }
 
+function normalizeAiResponseFields(value: unknown): unknown {
+  if (!isRecord(value)) return value;
+
+  const response = { ...value };
+  const hasWeakSectionsField = ['weakSections', 'weak_sections', 'sectionsToImprove', 'improvements'].some(
+    (key) => Object.prototype.hasOwnProperty.call(response, key)
+  );
+  if (!hasWeakSectionsField) return value;
+
+  response.weakSections = normalizeWeakSections(response);
+  delete response.weak_sections;
+  delete response.sectionsToImprove;
+  delete response.improvements;
+  return response;
+}
+
 export async function generateStructuredJsonWithMeta<T>(params: {
   systemInstruction: string;
   userPrompt: string;
@@ -545,7 +562,7 @@ export async function generateStructuredJsonWithMeta<T>(params: {
       try {
         const cleaned = stripMarkdownJsonFences(raw);
         const parsed: unknown = JSON.parse(cleaned);
-        const validated = params.schema.safeParse(parsed);
+        const validated = params.schema.safeParse(normalizeAiResponseFields(parsed));
         if (validated.success) {
           return validated.data;
         }

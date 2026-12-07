@@ -101,6 +101,64 @@ export const analyzeResumeRequestSchema = z.object({
 
 export type AnalyzeResumeRequestInput = z.infer<typeof analyzeResumeRequestSchema>;
 
+export interface NormalizedWeakSection {
+  section: string;
+  issue: string;
+  suggestion: string;
+  priority: 'high' | 'medium' | 'low';
+}
+
+const weakSectionFieldAliases = ['weakSections', 'weak_sections', 'sectionsToImprove', 'improvements'] as const;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function firstNonEmptyText(record: Record<string, unknown>, keys: string[]): string | undefined {
+  for (const key of keys) {
+    const value = record[key];
+    if (typeof value === 'string' && value.trim()) return value.trim();
+  }
+  return undefined;
+}
+
+export function normalizeWeakSections(value: unknown): NormalizedWeakSection[] {
+  let entries: unknown[] | undefined;
+  if (Array.isArray(value)) {
+    entries = value;
+  } else if (isRecord(value)) {
+    const arrays = weakSectionFieldAliases
+      .map((key) => value[key])
+      .filter((candidate): candidate is unknown[] => Array.isArray(candidate));
+    entries = arrays.find((candidate) => candidate.length > 0) ?? arrays[0];
+  }
+
+  if (!entries) return [];
+
+  return entries.flatMap((entry): NormalizedWeakSection[] => {
+    if (typeof entry === 'string') {
+      const suggestion = entry.trim();
+      return suggestion
+        ? [{ section: 'General', issue: 'An improvement was identified.', suggestion, priority: 'medium' }]
+        : [];
+    }
+
+    if (!isRecord(entry)) return [];
+
+    const section = firstNonEmptyText(entry, ['section', 'sectionName', 'name', 'title', 'category']) || 'General';
+    const issue =
+      firstNonEmptyText(entry, ['issue', 'problem', 'weakness', 'description', 'observation', 'details']) ||
+      'This section could be strengthened.';
+    const suggestion =
+      firstNonEmptyText(entry, ['suggestion', 'recommendation', 'recommendedAction', 'action', 'fix', 'improvement', 'nextStep']) ||
+      'Add specific details that demonstrate your impact.';
+    const rawPriority = firstNonEmptyText(entry, ['priority', 'severity', 'importance'])?.toLowerCase();
+    const priority = rawPriority === 'high' || rawPriority === 'low' ? rawPriority : 'medium';
+
+    return [{ section, issue, suggestion, priority }];
+  });
+}
+
 // Resume Analysis Report schema (W3) — new JD metadata fields are optional for backward compatibility
 export const resumeAnalysisReportSchema = z.object({
   hasJobDescription: z.boolean().optional(),
@@ -111,6 +169,7 @@ export const resumeAnalysisReportSchema = z.object({
     z.object({
       section: z.string(),
       issue: z.string(),
+      suggestion: z.string().optional(),
       priority: z.enum(['high', 'medium', 'low']).default('medium'),
     })
   ).default([]),

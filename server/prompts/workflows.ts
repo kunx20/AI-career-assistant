@@ -76,7 +76,7 @@ Return ONLY valid JSON matching:
   "aiRubricScore": number (integer 0 to 100 evaluating clarity, impact, and ${hasJd ? 'Job Description alignment' : 'role fit'}),
   "structure": string[] (3-5 observations on ATS formatting, section order, and length),
   "missingKeywords": string[] (5-10 concrete ${hasJd ? 'Job Description' : 'role-relevant'} keywords missing from the resume),
-  "weakSections": [{ "section": string, "issue": string, "priority": "high" | "medium" | "low" }],
+  "weakSections": [{ "section": string, "issue": string, "suggestion": string, "priority": "high" | "medium" | "low" }],
   "suggestions": string[] (4-6 concrete, high-leverage improvements),
   "rewrittenExamples": [{ "section": string, "before": string, "after": string }] (2-4 improved rewrites grounded in the candidate's real text without inventing fake metrics),
   "missingSkills": string[] (3-8 skills expected for the ${hasJd ? 'Job Description' : 'target role'} that are absent)
