@@ -1,6 +1,6 @@
 # AI Career Assistant
 
-An interconnected full-stack Career Operating System that unifies resume building, hybrid ATS scoring, skill-gap mapping, interactive career roadmaps, AI mock interviews, verified company matching, and downloadable career reports in a single workspace.
+An interconnected full-stack Career Operating System that unifies resume building, hybrid ATS scoring, skill-gap mapping, interactive career roadmaps, verified company matching, and downloadable career reports in a single workspace.
 
 ## Key Features
 
@@ -9,9 +9,8 @@ An interconnected full-stack Career Operating System that unifies resume buildin
 - **Hybrid ATS Analyzer & JD Matching:** Combines deterministic code rules (65%) with structured AI rubric evaluation (35%), optional Job Description keyword matching, and an ATS score history trend chart.
 - **Interactive Career Roadmap:** Phase-wise learning milestones, progress tracking, readiness scoring, and milestone carryover on regeneration—all percentages computed strictly in code.
 - **Context-Aware AI Career Guide:** Grounded in the user's unified career context, bounded to resume and target-domain topics, and protected against prompt-injection attempts.
-- **AI Mock Interview Simulator:** Role- and resume-tailored interview questions with structured answer evaluation and scorecards.
 - **Target Company Directory & Role Match:** Curated company directory plus user-scoped custom target companies with deterministic role-match percentages.
-- **Comprehensive Career Report PDF:** One-click downloadable PDF summarizing ATS breakdown, score trends, skill gaps, roadmap progress, mock interviews, and company matches.
+- **Comprehensive Career Report PDF:** One-click downloadable PDF summarizing ATS breakdown, score trends, skill gaps, roadmap progress, and company matches.
 
 ## Tech Stack
 
