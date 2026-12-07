@@ -210,6 +210,29 @@ export function isFailoverEligibleError(error: unknown): {
   return { eligible: false, reason: 'non-retryable' };
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function sanitizeErrorMessage(message: string): string {
+  const configuredApiKeys = [process.env.GEMINI_API_KEY, process.env.GROQ_API_KEY].filter(
+    (key): key is string => Boolean(key)
+  );
+  let safeMessage = message;
+  for (const apiKey of configuredApiKeys) {
+    safeMessage = safeMessage.split(apiKey).join('[REDACTED]');
+  }
+
+  return safeMessage
+    .replace(/\b(headers?|requestHeaders)\s*[:=]\s*[^\r\n]*/gi, '[REDACTED]')
+    .replace(/\b(Bearer\s+)[^\s,;"']+/gi, '$1[REDACTED]')
+    .replace(
+      /\b(authorization|proxy-authorization|x-api-key|api[_-]?key)\s*[:=]\s*(?:"[^"]*"|'[^']*'|[^\s,;]+)/gi,
+      '[REDACTED]'
+    )
+    .replace(/\b(?:gsk|sk)[_-][A-Za-z0-9_-]{8,}\b/gi, '[REDACTED]');
+}
+
 export function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -412,9 +435,32 @@ export async function executeWithFailover<T>(params: {
     } catch (fallbackError) {
       const latency = Date.now() - startTime;
       recordAiTelemetry({ success: false, failover: true, retry: true, latencyMs: latency });
+      const errorRecord = isRecord(fallbackError) ? fallbackError : {};
+      const responseRecord = isRecord(errorRecord.response) ? errorRecord.response : {};
+      const nestedErrorRecord = isRecord(errorRecord.error) ? errorRecord.error : {};
+      const status = errorRecord.status || responseRecord.status || errorRecord.statusCode;
+      const code = errorRecord.code;
+      const errorMessage = errorRecord.message || nestedErrorRecord.message;
+      const safeStatus =
+        typeof status === 'number'
+          ? status
+          : typeof status === 'string' && /^\d{3}$/.test(status)
+            ? status
+            : undefined;
+      const safeCode =
+        typeof code === 'number'
+          ? code
+          : typeof code === 'string'
+            ? sanitizeErrorMessage(code)
+            : undefined;
+
       logger.error('AI fallback generation also failed', {
         provider: params.fallback.provider,
-        error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError),
+        ...(safeStatus !== undefined ? { status: safeStatus } : {}),
+        ...(safeCode !== undefined ? { code: safeCode } : {}),
+        ...(typeof errorMessage === 'string'
+          ? { safeMessage: sanitizeErrorMessage(errorMessage) }
+          : {}),
       });
       throw fallbackError;
     }

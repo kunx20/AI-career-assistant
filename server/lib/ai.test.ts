@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { z } from 'zod';
 import {
   AiProviderError,
+  executeWithFailover,
   getFallbackProviderConfig,
   isFailoverEligibleError,
   generateStructuredJsonWithMeta,
@@ -131,6 +132,52 @@ test('AI failover handles 5xx and timeout errors with Groq fallback', async () =
   });
   assert.equal(resTimeout.provider, 'groq');
   assert.equal(resTimeout.data.score, 90);
+});
+
+test('AI fallback failure logs safe status, code, and sanitized message', async () => {
+  const originalConsoleError = console.error;
+  let logEntry = '';
+  console.error = (...args: Parameters<typeof console.error>) => {
+    logEntry = args.join(' ');
+  };
+
+  try {
+    await assert.rejects(
+      executeWithFailover({
+        primary: { provider: 'gemini', model: 'test-primary' },
+        fallback: { provider: 'groq', model: 'test-fallback' },
+        run: async (target) => {
+          if (target.provider === 'gemini') {
+            throw new AiProviderError({
+              message: 'Rate limited',
+              provider: 'gemini',
+              statusCode: 429,
+            });
+          }
+          throw Object.assign(
+            new Error(
+              'Invalid API key. Authorization: Bearer gsk_test-secret-key; request headers: { Authorization: Bearer hidden }'
+            ),
+            { response: { status: 401 }, code: 'invalid_api_key' }
+          );
+        },
+      })
+    );
+  } finally {
+    console.error = originalConsoleError;
+  }
+
+  const loggedError = JSON.parse(logEntry) as {
+    status?: number;
+    code?: string;
+    safeMessage?: string;
+  };
+  assert.equal(loggedError.status, 401);
+  assert.equal(loggedError.code, 'invalid_api_key');
+  assert.ok(loggedError.safeMessage?.includes('Invalid API key'));
+  assert.ok(!loggedError.safeMessage?.includes('gsk_test-secret-key'));
+  assert.ok(!loggedError.safeMessage?.includes('Authorization:'));
+  assert.ok(!loggedError.safeMessage?.includes('request headers'));
 });
 
 test('AI failover skips gracefully when GROQ_API_KEY is missing', async () => {
