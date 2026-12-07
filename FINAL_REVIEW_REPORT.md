@@ -28,7 +28,7 @@ All core non-negotiable requirements—including hybrid ATS scoring (65% determi
 | **Production Hardening & Structured Logger** (`server/lib/logger.ts`) | Complete | JSON log formatting & secret redaction |
 | **AI Telemetry & Bounded Timeouts** (`AbortController` & `/api/health`) | Complete | Health endpoint metrics & telemetry tests |
 | **Express Security Headers & Central Error Handler** | Complete | Helmet-equivalent headers & 4-arg error catch |
-| **Synchronized Career & ATS Report PDF** (`server/lib/report-pdf.ts`) | Complete | PDFKit generation with score trend & mock interviews |
+| **Synchronized Career & ATS Report PDF** (`server/lib/report-pdf.ts`) | Complete | PDFKit generation with score trend |
 | **Automated Unit Test Suite (`node:test`)** | Complete | 21/21 passing test suites |
 
 ---
@@ -37,7 +37,7 @@ All core non-negotiable requirements—including hybrid ATS scoring (65% determi
 
 1. **Zero Client Secrets:** All AI keys (`GEMINI_API_KEY`, `GROQ_API_KEY`), database URLs, and environment configuration remain strictly server-side. Client bundles contain zero secrets.
 2. **Strict User Data Isolation:** Every authenticated personal route invokes `requireAuth` (verifying Firebase ID tokens via Firebase Admin SDK) and scopes all SQL operations with `eq(table.userId, req.dbUser.id)`. Cascading deletes (`onDelete: 'cascade'`) ensure `DELETE /api/me` completely purges all user data.
-3. **Prompt Injection & Sanitization:** User-provided Job Descriptions, resume text, and interview answers are stripped of tag-breakout sequences (`</UNTRUSTED_JD_DATA>`, `</UNTRUSTED_RESUME_DATA>`, `</UNTRUSTED_INTERVIEW_ANSWERS>`) and wrapped in explicit untrusted data block delimiters.
+3. **Prompt Injection & Sanitization:** User-provided Job Descriptions and resume text are stripped of tag-breakout sequences (`</UNTRUSTED_JD_DATA>`, `</UNTRUSTED_RESUME_DATA>`) and wrapped in explicit untrusted data block delimiters.
 4. **Structured Logging & Secret Redaction:** `server/lib/logger.ts` automatically redacts sensitive keys (`authorization`, `apiKey`, `token`, `password`, `secret`, `cookie`) across all log contexts, preventing accidental credential leaks in log aggregation streams.
 5. **Robust Error Handling:** Express central error handling middleware catches unhandled exceptions, logs them securely with structured context, and returns sanitized error messages in production.
 
